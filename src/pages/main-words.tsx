@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <SettingsProvider>
       <div className="app">
-        <WordsGame onExit={() => (window.location.href = '/')} />
+        <WordsGame onExit={() => (window.location.href = import.meta.env.BASE_URL)} />
       </div>
     </SettingsProvider>
   </StrictMode>,

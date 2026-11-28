@@ -1,22 +1,22 @@
 // 游戏大厅
 const GAMES = [
   {
-    href: '/games/words/',
+    href: 'games/words/',
     emoji: '✈️',
     title: '单词飞机',
     desc: '看中文找英文，或者听发音找单词。答对就开炮。',
     tag: '英语 · 5 组词表',
   },
   {
-    href: '/games/math/',
+    href: 'games/math/',
     emoji: '🔢',
     title: '口算打靶',
     desc: '20 以内、100 以内、乘法口诀，掉下来的数字里挑答案。',
     tag: '数学 · 3 个难度',
   },
   {
-    href: '/games/hanzi/',
-    emoji: '🀄',
+    href: 'games/hanzi/',
+    emoji: '✍️',
     title: '汉字打靶',
     desc: '上面给拼音，天上掉汉字，点掉读音对得上的那个。',
     tag: '语文 · 7 组字表',
@@ -24,6 +24,7 @@ const GAMES = [
 ]
 
 export function Home() {
+  const base = import.meta.env.BASE_URL
   return (
     <div className="screen home">
       <div className="hero">
@@ -33,7 +34,7 @@ export function Home() {
 
       <div className="game-grid">
         {GAMES.map((g) => (
-          <a key={g.href} className="game-card pop" href={g.href}>
+          <a key={g.href} className="game-card pop" href={`${base}${g.href}`}>
             <span className="big-emoji">{g.emoji}</span>
             <span className="name">{g.title}</span>
             <span className="name-en">{g.desc}</span>
