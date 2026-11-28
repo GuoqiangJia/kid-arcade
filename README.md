@@ -83,8 +83,12 @@ interface GameUi {
 
 **Vercel**：导入仓库即可，框架选 Vite，构建命令 `npm run build`，输出目录 `dist`。
 
-**GitHub Pages**：仓库自带 workflow（`.github/workflows/pages.yml`），
-Settings → Pages → Source 选 GitHub Actions，推 main 就自动发布。
+**GitHub Pages**：仓库自带 workflow（`.github/workflows/pages.yml`），推到 main 就自动构建并发布到
+`gh-pages` 分支。新仓库第一次需要在 Settings → Pages 里把 Source 设成 `gh-pages` 分支。
+项目站点地址形如 `https://<user>.github.io/<repo>/`，所以构建命令用 `npm run build:gh`
+（内部是 `--base=/<repo>/`），链接和资源才不会 404。
+
+如果部署在根域名下（Vercel、自有域名），用 `npm run build`，不要带 base。
 
 > 注意：`*.vercel.app` 和 `*.github.io` 的默认域名在中国大陆会被 DNS 污染 / 干扰。
 > 如果主要给国内的孩子用，请绑自己的域名，Vercel 的 CNAME 填
